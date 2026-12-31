@@ -1,3 +1,10 @@
+# Defaults for building in this directory of black-parrot-sdk. The SDK's
+# top-level Makefile exports its own settings, which win over these.
+BP_DIR         ?= $(abspath $(CURDIR)/..)
+BP_INSTALL_DIR ?= $(BP_DIR)/install
+CROSS_COMPILE  ?= riscv64-unknown-elf-
+export PATH    := $(BP_INSTALL_DIR)/bin:$(PATH)
+
 BENCHMARK_DIR = $(CURDIR)/spec2006/benchspec/CPU2006/$(BENCHMARK)
 PM_FILE       = $(BENCHMARK_DIR)/Spec/object.pm
 MKLFS         = riscv64-unknown-elf-dramfs_mklfs
